@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="pagetitle">{{student.username}}'s Profile</h1>
+
+    <div>
+        <hr class="redhr">
+        <h2> Student Username: {{student.username}} </h2>
+        <p> <b>Name:</b> {% if student.firstname %} {{student.firstname}} {% endif %}
+        {% if student.lastname %} {{student.lastname}} {% endif %}</p>
+        <p> <b>Email:</b> {% if student.email %} {{student.email}} {% endif %}</p>
+        <p> <b>Cumulative GPA:</b> {% if student.gpa %} {{student.gpa}} {% endif %}</p>
+        <hr class="solid">
+        <!-- Majors -->
+        {% if student.get_majors() %}
+            <b> Major: </b>
+            {% for major in student.get_majors() %}
+                <a class = "badge">{{major.name}} - {{major.department}}</a>
+                &nbsp;
+            {% endfor %}
+        {% elif student.id == current_user.id %}
+            <p> You are not associated with any majors!
+                <a href="{{ url_for('main.edit_student_profile') }}">Edit Your Profile</a> to add yours!</p>
+        {% else %}
+            <p> Student is not associated with any majors! </p>
+        {% endif %}
+        <hr class="solid">
+        <!-- Programming Languages -->
+        {% if student.get_program() %}
+            <b> Programming Languages: </b>
+            {% for program in student.get_program() %}
+                <a class = "badge">{{program.name}}</a>
+                &nbsp;
+            {% endfor %}
+        {% elif student.id == current_user.id %}
+            <p> You are not associated with any programming languages!
+                <a href="{{ url_for('main.edit_student_profile') }}">Edit Your Profile</a> to add any you're familiar with!</p>
+        {% else %}
+            <p> Student is not associated with any programming languages! </p>
+        {% endif %}
+        <hr>
+        <b> Past PLAships </b>
+        <br>
+        <hr>
+        {% if student.get_past_plaships() %}
+            {% for pastposition in student.get_past_plaships() %}
+                {% include "_past_position.html" %}
+                <br>
+            {% endfor %}
+        {% else %}
+            <p> Student is not associated with any past PLAships! </p>
+        {% endif %}
+    </div>
+    <hr class="solid">
+    {% if student.id == current_user.id %}
+        <p> <a href="{{url_for('main.edit_student_profile')}}" class="subbutton">Edit your profile</a> <a href="{{url_for('main.add_past_position')}}" class="subbutton">Add Past Position</a></p>
+    {% endif %}
+    
+{% endblock %}

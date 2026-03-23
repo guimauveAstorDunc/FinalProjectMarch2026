@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<div style = "text-align: left;">
+<h1> {{ title }} </h1>
+
+
+<form action = "" method = "POST">
+    {{form.hidden_tag()}}
+
+    <table width="60%">
+        <tr>
+            <td colspan="1">
+                <p>
+                    {{ form.name.label }} <br>
+                    {{ form.name(class="formselect", style="width:80%; padding-left:3px") }}<br>
+                    {% for error in form.name.errors %}
+                        <span style="color: #cc0000">[{{ error }}]</span>
+                        <br>
+                    {% endfor %}
+                </p>
+            </td>
+            <td colspan="1">
+                <p>
+                    {{ form.department.label }} <br>
+                    {{ form.department(class="formselect", style="width:80%; padding-left:3px") }}<br>
+                    {% for error in form.department.errors %}
+                        <span style="color: #cc0000">[{{ error }}]</span>
+                        <br>
+                    {% endfor %}
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p>
+                    {{ form.submit(class="subbutton") }}
+                </p>
+            </td>
+        </tr>
+    </table>
+</form>
+</div>
+{% endblock %}

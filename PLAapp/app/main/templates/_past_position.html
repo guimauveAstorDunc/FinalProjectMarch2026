@@ -1,0 +1,12 @@
+<table class="coursesection" width="100%">
+    <tr>
+        <td class="shorttitle" style="text-align: right">{{ pastposition.course.major.name }} {{pastposition.course.coursenum}} -</td>
+        <td class="expandtitle">{{ pastposition.section }} {{ pastposition.course.title }}</td>
+        <td class="term">Instructor: {{pastposition.instructor.firstname}} {{pastposition.instructor.lastname}}</td>
+        {% if pastposition.student_id == current_user.id %}
+            <td class="removesection">
+                <a href = "{{url_for('main.remove_pastposition', past_position_id = pastposition.id)}}" class="button">Remove</a>
+            </td>
+        {% endif %}
+    </tr>
+</table>

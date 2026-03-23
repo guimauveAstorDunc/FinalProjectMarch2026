@@ -1,0 +1,145 @@
+<table id="application-{{application.id}}" class="application-box" width="100%">
+    <!-- Row 1 -->
+    <tr>
+        <!-- course title/info -->
+        <td class="formlabel" style="font-size: 25px;">
+            {{ application.get_section_info()}} 
+            <span class="term">{{ application.get_section_term() }}</span>
+            <span style="margin-right:35px;"> {{ application.applicant.firstname }} {{ application.applicant.lastname }}</span>
+        </td>
+
+        <!-- status (moved below course name cuz it looked better) -->
+        <td class="shorttitle" style="text-align:center; font-size: 25px;">
+            <b>Status:</b> <span class="status-box">{{application.status}}</span>
+        </td>
+            
+        <!-- student profile button -->
+        <td style="text-align:right;">
+            <div class="button-group">
+                {% set student = application.applicant %}
+                {% set position = application.position %}
+                {% if current_user.is_instructor() %}
+                    <button class="subbutton" onclick="toggle_profile({{student.id}})">Student Profile</button>
+                {% endif %}
+            </div>
+        </td>
+        
+    </tr>
+        
+
+    <!-- Row 2 -->
+    <tr class="row">
+        <td colspan="3">
+            <div style="font-size: 20px; display:flex; justify-content:space-between; align-items:center;">
+                <!-- term -->    <!-- applicant name -->
+                <!-- <td style="font-size: 25px;">  -->
+                <div style="white-space: nowrap;">
+                    
+                    {% if current_user.is_instructor() %}
+                    
+                    {% if application.applicant.has_position() %}
+                        <span style="font-size: 20px; margin-right:35px; font-weight: bold; color: red;"> This Student has already been assigned to a course!</span>
+                
+                    {% endif %}
+
+                    {% endif %}
+                    
+                    <span style="margin-right:20px;"> Previously Took {{application.position.section.course.coursenum}} in {{ application.term_enrolled }} with {{ application.prev_instructor }}</span>
+                    <span style="margin-right:20px;"> Grade: {{application.prev_grade}}</span>
+                    
+                </div>
+                <!-- </td> -->
+                
+                <!-- approve/deny button -->
+                <!-- <td style="text-align:right;"> -->
+                {% if current_user.is_instructor() %}
+                <div class="button-group">
+                    {% if application.applicant.has_position() and application.position.not_full() %}
+                        <a href="" class = "subbutton" style="top: 0px; color:white; transition: none;">Approve</a>
+                    {% else %}
+                        <a href="{{url_for('main.accept_applicant', application_id = application.id)}}" class = "subbutton approve" style="top: 0px; color:white;">Approve</a>
+                    {% endif %}
+                    <a href="{{url_for('main.deny_applicant', application_id = application.id)}}" class = "subbutton reject " style="top: 0px; color:white;">Deny</a>
+                </div>
+                {% else %}
+
+                {% endif %}
+            </div>
+        
+        </td>
+    </tr>
+</table>
+
+
+<div id="profile-row-{{student.id}}" hidden="true" class="moreinfcontainer" style="overflow:auto; scrollbar-width:none">
+    <table width ="100%">
+        <tr>
+            <td colspan="6">
+                <hr class="redhr">
+                <h2 style="margin:0"> Student Username: {{student.username}} </h2>
+            </td>
+        </tr>
+        <tr height="50px">
+            <td colspan="2">
+                <p> <b>Name:</b> {% if student.firstname %} {{student.firstname}} {% endif %}
+                {% if student.lastname %} {{student.lastname}} {% endif %}</p>
+            </td>
+            <td colspan="2">
+                <p> <b>Email:</b> {% if student.email %} {{student.email}} {% endif %}</p>
+            </td>
+            <td colspan="2">
+                <p> <b>Cumulative GPA:</b> {% if student.gpa %} {{student.gpa}} {% endif %}</p>
+            </td>
+        </tr>
+        <tr height="60px">
+            <td colspan="3">
+                <!-- Majors -->
+                {% if student.get_majors() %}
+                    <b> Major: </b>
+                    {% for major in student.get_majors() %}
+                        <a class = "badge">{{major.name}} - {{major.department}}</a>
+                        &nbsp;
+                    {% endfor %}
+                {% else %}
+                    <p> Student is not associated with any majors! </p>
+                {% endif %}
+            </td>
+            <td colspan="3">
+                <!-- Programming Languages -->
+                {% if student.get_program() %}
+                    <b> Programming Languages: </b>
+                    {% for program in student.get_program() %}
+                        <a class = "badge">{{program.name}}</a>
+                        &nbsp;
+                    {% endfor %}
+                {% else %}
+                    <p> Student is not associated with any programming languages! </p>
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6">
+                <h3>Past PLAships</h3>
+                <hr>
+                {% if student.get_past_plaships() %}
+                    {% for pastposition in student.get_past_plaships() %}
+                        {% include "_past_position.html" %}
+                        <br>
+                    {% endfor %}
+                {% else %}
+                    <p> Student is not associated with any past PLAships! </p>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+
+{% block script %}
+    <script>
+        function toggle_profile(student_id) {
+            let profileDiv = document.getElementById(`profile-row-${student_id}`);
+             profileDiv.hidden = !profileDiv.hidden;
+        }
+    </script>
+{% endblock %}

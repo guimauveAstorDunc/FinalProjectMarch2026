@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<div style = "text-align: left;">
+<h1 style="margin-bottom:0"> Add Past PLA Position </h1>
+
+
+<form action = "" method = "POST">
+    {{form.hidden_tag()}}
+    <table width="100%">
+        <tr height="100px">
+            <td colspan="1">
+                <p>
+                    {{ form.instructor.label }} <br>
+                    {{ form.instructor(class="formselect", style="width:80%") }}<br>
+                    {% for error in form.instructor.errors %}
+                        <span style="color: #cc0000">[{{ error }}]</span>
+                        <br>
+                    {% endfor %}
+                </p>
+            </td>
+            <td colspan="1">
+                <p>
+                    {{ form.course.label }} <br>
+                    {{ form.course(class="formselect", style="width:40%") }}<br>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+            <p>
+                {{ form.term.label }}
+                {{ form.term(class = "formselect", style="width:50px; margin-right: 25px") }}
+            </p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p>
+                    {{ form.submit(class="subbutton") }}
+                </p>
+            </td>
+        </tr>
+    </table>
+</form>
+</div>
+{% endblock %}

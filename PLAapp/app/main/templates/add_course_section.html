@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="pagetitle">Add a New Course Section</h1>
+
+    <form action="{{ url_for('main.add_course_section') }}" method="POST">
+        {{ form.hidden_tag() }}
+
+        <!-- Course -->
+        {{ form.course.label(class = "formlabel") }}<br>
+        {{ form.course(class = "formselect") }}<br>
+        <!-- Section -->
+        {{ form.section.label(class = "formlabel") }}<br>
+        {{ form.section(class = "forminput") }}<br>
+            <!-- Errors (Section Number Validation) -->
+            {% for error in form.section.errors %}
+                <span style="color: #cc0000">[{{ error }}]</span>
+                <br>
+            {% endfor %}
+        <!-- Term -->
+        {{ form.term.label(class = "formlabel") }}
+        {{ form.term(class = "formselect", style="width:50px; margin-right: 25px") }}
+        
+        {{ form.submit(class="subbutton", style="width: 110px") }}
+    </form>
+
+{% endblock %}

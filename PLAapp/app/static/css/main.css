@@ -1,0 +1,445 @@
+body {
+    margin: 0;
+    padding: 1em;
+    font-family: "Cairo", Tahoma;
+    font-size : 15pt;
+	background-color: hsl(0, 0%, 99%);
+}
+
+.nav-container {
+	width: 100vw;
+	position: absolute;
+	left: 0;
+	top: 0;
+	background:#ac2b37;
+	font-family: Tahoma;
+	font-size: 12px;
+	height: 70px;
+	text-transform: uppercase;
+}
+
+.redhr{
+	color:#ac2b37;
+	size: 4px;
+}
+
+a:hover {
+	color:#2387D9;
+	cursor:pointer;
+}
+
+.pagetitle {
+    font-size: 28pt;
+    font-weight: bold;
+    margin: 30px 0px 0px -15px;
+    padding: 0px 15px 10px;
+}
+
+.oldbutton{
+	width : 80px;
+	font-size: 16px;
+	margin : 10px 5px 5px 0px;
+	padding : 5px;
+	border: 1px solid gray;
+	border-radius: 10px;
+}
+.oldbutton:hover {
+	background-color: #157dd3;
+	color: white;
+	cursor:pointer;
+}
+.button, .coursesection .deletebutton{
+	font-size: 16pt;
+	font-weight: 600;
+	background-color: hsl(354, 2%, 84%);
+	color: black;
+	margin : 10px 5px 5px 0px;
+	padding : 1px 5px;
+	border: 1px solid hsl(354, 2%, 84%);
+	border-radius: 10px;
+	text-decoration: none;
+	transition: border 284ms, background-color 284ms, color 284ms, text-decoration 142ms;
+}
+.button:hover, .coursesection .deletebutton:hover {
+	border: 1px solid hsl(307, 2%, 42%);
+	background-color: #157dd3;
+	color: white;
+	text-decoration: underline;
+	cursor:pointer;
+}
+
+.badge{
+	width : 80px;
+	font-size: 16px;
+	margin : 5px 5px 5px 5px;
+	padding : 3px 6px 3px 6px;
+	border: 1px solid gray;
+	border-radius: 12px;
+	color: black;
+	background: rgb(235, 235, 235);
+}
+
+.navbutton {
+	position: relative;
+	top: 15px;
+	background-color: #86242d;
+	width : 80px;
+	font-size: 18px;
+	margin : 5px 5px 5px 5px;
+	padding : 8px 10px 8px 10px;
+	border: 1px solid #86242d;
+	color: white;
+	border-radius: 15px;
+	text-decoration: none;
+	font-family: "Cairo", Tahoma, sans-serif;
+	transition: color 284ms, background-color 284ms;
+}
+.navbutton:hover {
+	background: hsl(354, 58%, 30%);
+	border: 1px solid hsl(354, 58%, 23%);
+	cursor:pointer;
+}
+
+.subbutton{
+	font-family: "Cairo", Tahoma, sans-serif;
+	position: relative;
+	top: 15px;
+	background: rgb(201, 201, 201);
+	font-size: 18px;
+	margin : 5px 5px 5px 5px;
+	padding : 10px 10px 10px 10px;
+	border: 1px solid rgb(201, 201, 201);
+	color: black;
+	border-radius: 10px;
+	text-decoration: none;
+	transition: background-color 284ms ease-in-out, color 284ms ease-in-out;
+}
+
+.ssobutton{
+	font-family: "Cairo", Tahoma, sans-serif;
+	position: relative;
+	top: 15px;
+	background: rgb(10, 165, 255);
+	font-size: 18px;
+	margin : 5px 5px 5px 5px;
+	padding : 6px 6px 6px 6px;
+	border: 1px solid rgb(62, 139, 255);
+	color: rgb(41, 41, 41);
+	border-radius: 10px;
+	text-decoration: none;
+	transition: background-color 284ms ease-in-out, color 284ms ease-in-out;
+}
+
+.ssobutton:hover {
+	background-color: rgb(20, 135, 202);
+	color: rgb(255, 255, 255);
+	cursor:pointer;
+}
+
+.subbutton:hover {
+	background-color: rgb(180, 180, 180);
+	color: rgb(41, 41, 41);
+	cursor:pointer;
+}
+
+.subbutton2{
+	font-family: "Cairo", Tahoma, sans-serif;
+	background: rgb(201, 201, 201);
+	font-size: 18px;
+	margin : 5px 5px 5px 5px;
+	padding : 3px 10px 3px 10px;
+	border: 1px solid rgb(201, 201, 201);
+	color: black;
+	border-radius: 10px;
+	text-decoration: none;
+	transition: 142ms;
+}
+
+.subbutton2:hover {
+	background-color: rgb(180, 180, 180);
+	color: rgb(41, 41, 41);
+	cursor:pointer;
+}
+
+.ebutton{
+	width : 80px;
+	font-size: 18px;
+	margin : 10px 5px 5px 0px;
+	padding : 5px;
+	border: 1px solid gray;
+	background-color: lightgreen;
+}
+
+.ebutton:hover {
+	background-color: green;
+	color: white;
+	cursor:pointer;
+}
+
+.textinput{
+	padding: 5px;
+	font-family: 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	font-size: 18px;
+	width : 600px;
+	border-radius: 5px;
+	border-width: 1px;
+	border-color: grey;
+
+}
+
+.flash-container {
+	background: #99c5ee;
+	font-family: Tahoma;
+	font-size: 16px;
+	padding: 20px;
+	margin: 10px 0px 10px 0px;
+	border-radius: 5px;
+}
+
+.formlabel {
+    font-size: 16pt;
+    font-weight: bold;
+    margin-top: 2px;
+}
+.forminput, .formselect {
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 12pt;
+    line-height: 12.5pt;
+	padding: 5px 5px 5px 5px;
+	width: 84%;
+	height: 25px;
+	border-radius: 5px;
+	border-color: lightgrey;
+}
+.formselect {
+	padding: 0;
+	height: 35px;
+	width: 20%
+}
+
+.useritem{
+	position: relative;
+	top: 15px;
+	text-align: center;
+	padding: 3px;
+	margin: 4px 3px 3px 3px;
+	color: white;
+	text-transform: uppercase;
+}
+
+.coursetable tr:hover {
+	background-color: lightgray;
+
+}
+
+.coursetable{
+	text-align : left;
+	border : 1px black solid;
+	width : 80%;
+	font-size: 18px;
+}
+
+h2.crimsontitle{
+	font-size: 30px;
+	color: crimson;
+}
+
+h2.bluetitle{
+	font-size: 30px;
+	color: blue;
+}
+
+h3.bluetitle{
+	color: blue;
+}
+
+.studenttable{
+	text-align : left;
+	width : 95%;
+	font-size: 18px;
+}
+.studenttable tr{
+	outline: thin rgb(216, 216, 216) solid;
+	background-color: rgb(240,245,248);
+}
+
+.studenttable tr:hover {
+	background-color: rgb(192,207, 235);
+
+}
+
+.left-allign-div { 
+	margin: 0px 0px 10px 0px;
+	width : 95%;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.btn-outline-info{
+	color : #1a1b1b;
+}
+
+.btn-outline-success{
+	white-space: normal;
+	padding : 3px 40px 3px 40px;
+	margin: 10px 0px 10px 0px;
+}
+.btn-outline-danger{
+	white-space: normal;
+	padding : 3px 0px 3px 0px;
+	
+}
+
+.coursesection, .openposition {
+	height: 50px;
+	font-size: 15pt;
+	background-color: hsl(354, 2%, 90%);
+	border-radius: 10px;
+	margin: 0;
+}
+.openposition {
+	transition: 500ms;
+}
+/* Instructor Course Sections */
+.coursesection .shorttitle, .openposition .shorttitle {
+	width: 10%;
+}
+.coursesection .expandtitle, .openposition .expandtitle {
+	width: 25%;
+}
+.coursesection .term {
+	width: 50%;
+}
+.coursesection .removesection {
+	width: 10%;
+	text-align: right;
+	padding-right: 10px;
+}
+.coursesection .deletebutton {
+	font-family: "Cairo", Tahoma, sans-serif;
+	background-color: hsl(0, 0%, 80%);
+	color: #cc0000;
+	text-decoration: none;
+	height: 40px;
+	border-color: #cc0000;
+	position: relative;
+	top :8px;
+}
+
+.coursesection .deletebutton:hover {
+	font-family: "Cairo", Tahoma, sans-serif;
+	background-color: hsl(354, 2%, 74%);
+	color: #cc0000;
+	text-decoration: none;
+	height: 40px;
+	border-color: #cc0000;
+	position: relative;
+	top :8px;
+}
+/* Same Template used for Open PLA Positions */
+.openposition .positionterm {
+	width: 5%;
+}
+.openposition .positioninstr {
+	width: 15%;
+}
+.openposition .positionstatus {
+	width: 15%;
+}
+.openposition .infsection {
+	width: 15%;
+}
+
+.moreinfcontainer{
+	margin-top: 5px;
+	border: 2px lightgrey;
+	border-style: solid;
+	border-radius: 10px;
+	padding: 5px 5px 5px 5px;
+	max-height: 500px;
+	transition: max-height 500ms ease-in-out, opacity 200ms ease-out;
+}
+
+/* From Casey: DEACTIVATED UNTIL I CAN FIGURE OUT HOW TO MAKE THIS EFFECT WORK PROPERLY */
+/* .moreinfcontainer .moreinftext {
+	margin-left: 10px;
+	transition: opacity 500ms ease-in;
+} */
+/* Redefinition Resets All Transition Effects */
+/* From Casey: DEACTIVATED UNTIL I CAN FIGURE OUT HOW TO MAKE THIS EFFECT WORK PROPERLY */
+/* .moreinfcontainer .subbutton {
+	transition: opacity 500ms ease-in, background-color 284ms ease-in-out, color 284ms ease-in-out;
+}
+
+.moreinfcontainer.hidden {
+	max-height: 0;
+	opacity: 0;
+}
+.moreinfcontainer.hidden .moreinftext, .moreinfcontainer.hidden .subbutton {
+	opacity: 0;
+} */
+
+
+/* view student applications formatting stuff - jess :) */
+.application-box {
+	width: 100%;
+    padding: 5px;
+    margin: 0 10px;
+	
+	background-color: hsl(354, 2%, 84%);
+
+    border-radius: 6px;
+	border: 1px solid #ccc;
+	
+	border: 1px solid hsl(354, 2%, 84%);
+	border-radius: 10px;
+	
+	/* text-decoration: none;
+	transition: border 284ms, background-color 284ms, color 284ms, text-decoration 142ms; */
+}
+
+.application-box td {
+    padding: 6px;
+    vertical-align: middle;
+    word-wrap: break-word;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+	width: 100%;
+}
+
+.status-box{
+	background-color: #e6a65d;
+	border: 1px solid hsl(354, 2%, 84%);
+	border-radius: 10px;
+	padding: 3px;
+
+	text-align: center;
+	color: white;
+
+	text-decoration: none;
+	transition: border 284ms, background-color 284ms, color 284ms, text-decoration 142ms;
+}
+
+.approve{
+	background-color: #28a745;
+}
+
+.approve:hover{
+	background-color: #20993c;
+}
+.reject {
+    background-color: #dc3545;
+}
+.reject:hover{
+	background-color: #be1728;
+}
+
+.term {
+    margin: 0px 35px 0px 15px; /* adjust spacing as needed */
+}
+

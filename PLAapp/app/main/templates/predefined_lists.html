@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<h1 class="pagetitle">Course Catalog</h1>
+        <a href="{{url_for('main.create_course')}}" class = "subbutton">Create Course</a>
+        <br>
+        <br>
+        <hr width="99%" style="border-top: 5px solid #ac2b37">
+            {% for course in courses%}
+                {% include "_course.html" %}
+                <br>
+            {% endfor %}
+<h1 class="pagetitle">Major Catalog</h1>
+        <a href="{{url_for('main.create_major')}}" class = "subbutton">Create Major</a>
+        <br>
+        <br>
+        <hr width="99%" style="border-top: 5px solid #ac2b37">
+            {% for major in majors%}
+                {% include "_major.html" %}
+                <br>
+            {% endfor %}
+<h1 class="pagetitle">Programming Languages</h1>
+        <a href="{{url_for('main.create_lang')}}" class = "subbutton">Create Programming Language</a>
+        <br>
+        <br>
+        <hr width="99%" style="border-top: 5px solid #ac2b37">
+            {% for lang in langs%}
+                {% include "_program_lang.html" %}
+                <br>
+            {% endfor %}
+
+{% endblock %}

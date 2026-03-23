@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="pagetitle">Applications</h1>
+    <hr width="99%" style="border-top: 5px solid #ac2b37">
+
+    {% for application in applications %}
+        {% include "_student_application.html" %}
+        <br>
+    {% endfor %}
+    
+    {% if not applications %}
+        <p style="margin-left: 10px">No Student Applications to Approve or Deny.</p>
+        <br>
+    {% endif %}
+
+{% endblock %}

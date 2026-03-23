@@ -1,0 +1,60 @@
+<html>
+    <head>
+        {% if title %}
+            <title>{{ title }}</title>
+        {% else %}
+            <title> PLA Recruiter</title>
+        {% endif %}
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+        <!-- Cairo Font (Regular) -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400&display=swap">
+        <!-- Cairo Font (Semi-Bold) -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap">
+        <!-- Cairo Font (Bold) -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap">
+    </head>
+    
+    <body>
+        <div class ="nav-container">
+        <table>
+            <tr>
+                <td><a href="{{ url_for('main.index') }}" class = "navbutton">Home</a></td>
+                {% if current_user.is_anonymous %}
+                    <td><a href="{{ url_for('auth.register') }}" class = "navbutton">Register</a></td>
+                    <td><a href="{{ url_for('auth.login') }}" class = "navbutton">Login</a></td>
+                {% else %}
+                    {% if current_user.is_student() %}
+                        <td><a href="{{ url_for('main.display_student_profile') }}" class = "navbutton">Profile</a></td>
+                        <td><a href="{{ url_for('main.view_my_applications') }}" class = "navbutton">Applications</a></td>
+                    {% elif current_user.is_instructor() %}
+                        <td><a href="{{ url_for('main.display_instructor_profile') }}" class = "navbutton">Profile</a></td>
+                        <td><a href="{{ url_for('main.view_student_applications') }}" class = "navbutton">Applications</a></td>
+                        <td><a href="{{ url_for('main.add_pla_position') }}" class = "navbutton">Create Position</a></td>
+                        <td><a href="{{ url_for('main.view_predefined_lists') }}" class = "navbutton">Manage Data</a></td>
+                    {% endif %}
+                    <td><a href="{{ url_for('auth.logout') }}" class = "navbutton">Logout</a></td>
+                    
+                    <td> <span class = "useritem"> Current user is : {{current_user.username}}  </span> </td>
+                {% endif %}
+            </tr>
+        </table>
+        
+        </div>
+        <br>
+        <div>
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+                <div style="height: 20px"></div>
+                <div class = 'flash-container'>{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            {# application content needs to be provided in the content block #}
+            {% block content %} {% endblock %}
+            <br>
+        </div>
+    </body>
+</html>

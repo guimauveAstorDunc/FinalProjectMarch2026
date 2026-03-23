@@ -1,0 +1,15 @@
+<table class="coursesection" width="100%">
+    <tr>
+        <td class="shorttitle" style="text-align: left; padding-left: 20px; width: 50%;">{{major.name }} - {{ major.department }}</td>
+        <td class="expandtitle" style ="width: 25%"></td>
+        <td class="term"><a href="{{ url_for('main.edit_major', major_id=major.id) }}" class="subbutton2">Edit</a></td>
+        <td class="removesection" style = "text-align: right">
+            <form action="{{ url_for('main.remove_major', major_id=major.id) }}" method="POST">
+                {{ remove_form.hidden_tag() }}
+                {{ remove_form.submit(value="Remove", class="deletebutton") }}
+            </form>
+            
+            
+        </td>
+    </tr>
+</table>

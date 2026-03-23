@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="pagetitle">{{ position.section.get_section_name() }}</h1>
+
+    {% if position.student_already_applied(current_user.id) %}
+        <form action="{{ url_for('main.withdraw', position_id=position.id) }}" method="POST">
+            {{ form.hidden_tag() }}
+            {{ form.submit(value="Withdraw Application", class="subbutton") }}
+        </form>
+    {% else %}
+        <form action="{{ url_for('main.apply', position_id=position.id) }}" method="POST">
+            {{ form.hidden_tag() }}
+            {{ form.submit(value="Apply", class="subbutton") }}
+        </form>
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="pagetitle">Add a New PLA Position</h1>
+    <hr>
+    <form action="{{ url_for('main.add_pla_position') }}" method="POST">
+        {{ form.hidden_tag() }}
+        <table width=100% style="margin-bottom:30px">
+            <tr>
+                <td colspan="4">
+                    <!-- Course -->
+                    <p>
+                        {{ form.section.label(class = "formlabel") }}<br>
+                        {{ form.section(class="formselect", style="padding-top: 0") }}<br>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="1">
+                    <!-- plas -->
+                    <p>
+                        {{ form.plas.label(class = "formlabel") }}<br>
+                        {{ form.plas(class = "forminput") }}<br>
+                    </p>
+                </td>
+                <td colspan="1">
+                    <!-- Hours -->
+                    <p>
+                        {{ form.hours.label(class = "formlabel") }}<br>
+                        {{ form.hours(class = "forminput") }}<br>
+                    </p>
+                </td>
+                <td colspan="1">
+                    <!-- Gpa -->
+                    <p>
+                        {{ form.gpa.label(class = "formlabel") }}<br>
+                        {{ form.gpa(class = "forminput") }}<br>
+                    </p>
+                </td>
+                <td colspan="1">
+                    <!-- Majors -->
+                    <p>
+                        {{ form.majors.label(class = "formlabel") }}<br>
+                        {{ form.majors(class = "formselect") }}<br>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="position:relative; right:-10px">
+                    <!-- programming -->
+                    <p>
+                        {{ form.programming.label(class = "formlabel") }}
+                        {{ form.programming(class = "formselect") }}<br>
+                    </p>
+                </td>
+            </tr>
+        </table>
+
+        {{ form.submit(class="subbutton", style="width: 110px") }}
+    </form>
+
+{% endblock %}

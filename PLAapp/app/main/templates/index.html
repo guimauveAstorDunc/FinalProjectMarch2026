@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    {% if current_user.is_student() %}
+        <h1 class="pagetitle">Reccomended PLA Positions</h1>
+        <hr width="99%" style="border-top: 5px solid #ac2b37">
+        {% if rec_positions %}
+            {% for position in rec_positions %}
+                {% include "_open_position.html" %}
+                <br>
+            {% endfor %}
+        {% else %}
+            <p> No PLA Positions are Currently Reccomended.</p>
+        {% endif %}
+
+        <h1 class="pagetitle">Open PLA Positions</h1>
+        <hr width="99%" style="border-top: 5px solid #ac2b37">
+        {% if positions %}
+            {% for position in positions %}
+                {% include "_open_position.html" %}
+                <br>
+            {% endfor %}
+        {% else %}
+            <p> No PLA Positions are Currently Open.</p>
+        {% endif %}
+    {% elif current_user.is_instructor() %}
+        <h1 class="pagetitle">My Course Sections</h1>
+        {% set instructor = current_user %}
+        <a href="{{ url_for('main.add_course_section') }}" class = "subbutton">Create Course Section</a>
+        <br>
+        <br>
+        <hr width="99%" style="border-top: 5px solid #ac2b37">
+        {% if instructor.get_sections() %}
+            {% for section in instructor.get_sections() %}
+                {% include "_course_section.html" %}
+                <br>
+            {% endfor %}
+        {% else %}
+            <p> Instructor does not teach any sections! </p>
+        {% endif %}
+        <h1 class="pagetitle">My Positions</h1>
+        {% set instructor = current_user %}
+        <a href="{{ url_for('main.add_pla_position') }}" class = "subbutton">Create Position</a>
+        <br>
+        <br>
+        <hr width="99%" style="border-top: 5px solid #ac2b37">
+        {% if instructor.get_positions() %}
+            {% for position in instructor.get_positions() %}
+                {% include "_open_position.html" %}
+                <br>
+            {% endfor %}
+        {% else %}
+            <p> Instructor does have any positions! </p>
+        {% endif %}
+    {% endif %}
+    
+{% endblock %}

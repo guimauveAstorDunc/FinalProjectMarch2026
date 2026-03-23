@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div style="text-align: center">
+        <h1>Activate</h1>
+        <hr style="width: 600px">
+        <form action="" method="POST">
+            {{ form.hidden_tag() }}
+            <p>
+                {{form.email.label }}<br>
+                {{form.email(class = 'textinput') }}<br>
+                {% for error in form.email.errors %}
+                    <span style ="color: red;">[{{ error }}]</span>
+                {% endfor %}
+            </p>
+            <P>{{ form.submit(class="subbutton") }}</P>
+        </form>
+        <br>
+        <hr style="width: 600px">
+    </div>
+{% endblock %}

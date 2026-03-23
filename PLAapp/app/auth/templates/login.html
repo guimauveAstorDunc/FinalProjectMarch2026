@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<div style = "text-align: center;">
+<h1> Sign In </h1>
+<hr style = "width: 600px;">
+<form action = "" method = "POST">
+    {{form.hidden_tag()}}
+    <p>
+        {{form.username.label }}<br>
+        {{form.username(class = 'textinput') }}<br>
+        {% for error in form.username.errors %}
+        <span style ="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{form.password.label }}<br>
+        {{form.password(class = 'textinput') }}<br>
+        {% for error in form.password.errors %}
+        <span style ="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{form.remember_me()}} {{form.remember_me.label}}
+        <br>
+        {{ form.submit(class="subbutton") }} 
+    </p>
+
+
+</form>
+<hr style = "width: 600px;">
+<a href="{{ url_for('auth.ssologin') }}" class = "ssobutton"> Login with SSO </a> <br> <br>
+New Student User? <a href = "{{url_for('auth.register')}}"> Click to Register </a> <br>
+New Instructor User? <a href = "{{url_for('auth.confirm_email')}}"> Click to Activate </a>
+</div>
+{% endblock %}

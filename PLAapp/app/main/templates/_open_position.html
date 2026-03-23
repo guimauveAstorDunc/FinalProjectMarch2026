@@ -1,0 +1,103 @@
+<table id="position-basic-{{position.id}}" class="openposition" width="100%">
+    <tr>
+        <td class="shorttitle" style="text-align: right">{{ position.section.course.major.name }} {{position.section.course.coursenum}} -</td>
+        <td class="expandtitle">{{ position.section.section }} {{ position.section.course.title }}</td>
+        <td class="positionterm">{{position.section.term}}</td>
+        <td class="positioninstr">{{position.section.instructor.firstname}} {{position.section.instructor.lastname}}</td>
+        {% set application = position.get_application(current_user.id) %}
+        {% if current_user.is_student() %}
+            {% if application %}
+                {% if application.applicant_assigned() %}
+                    <td class="positionstatus" style="font-weight: bold; color: green">{{application.status}}</td>
+                    {% elif application.applicant_denied() %}
+                    <td class="positionstatus" style="font-weight: bold; color: red">{{application.status}}</td>
+                {% else %}
+                    <td class="positionstatus" style="font-weight: bold">{{application.status}}</td>
+                {% endif %}
+            {% else %}
+                <td class="positionstatus">Not Applied</td>
+            {% endif %}
+        {% endif %}
+        <td class="infsection" style="text-align: left">
+            <button onclick = "show_details({{ position.id }})" class="subbutton2 showbtn">More Information</button>
+            <button onclick = "hide_details({{ position.id }})" class="subbutton2 hidebtn" hidden="true">&nbsp&nbspClose&nbsp&nbsp</button>
+        </td>
+    </tr>
+</table>
+
+<div id="position-div-{{position.id}}" hidden="true" class="moreinfcontainer">
+    <table width ="100%">
+        <tr>
+            <td width = "45%" style="vertical-align: top;padding-left: 15px;">
+            <span class = "moreinftext"> <b>Number of PLAs Needed:</b> {{position.plas_needed}}</span>
+            <br>
+            <span class = "moreinftext"> <b>Minimum GPA:</b> {{"{:2.1f}".format(position.min_GPA)}}</span>
+            <br>
+           <span class = "moreinftext"> <b>Programming Languages:</b> </span>
+                {% set langs = position.get_langs() | length %}
+                {% if langs == 0 %}
+                    None
+                {% else %}
+                    {% for program in position.get_langs() %}
+                        <a class = "badge">{{program.name}}</a>
+                        &nbsp;
+                    {% endfor %}
+                {% endif %}
+            </td>
+            <td width = "38%" style="vertical-align: top;">
+            <span class = "moreinftext"> <b>Work Hours per Week:</b> {{position.hours_per_week}}</span>
+            <br>
+            <span class = "moreinftext">
+            <b>Must Have Taken Course With Same Intructor:</b>
+                {% if position.same_instructor_requirement %}
+                    Yes
+                {% else %}
+                    No
+                {% endif %}
+            </span>
+            {% if current_user.is_instructor()%}
+                <a href="{{url_for('main.edit_position', id = position.id )}}" class="subbutton">Edit Position</a>
+            {%endif%}
+            
+            </td>
+            <td width="17%" style="vertical-align: top;">
+                {% if current_user.is_student() %}
+                {% if position.student_already_applied(current_user.id) %}
+                    <form action="{{ url_for('main.withdraw', position_id=position.id) }}" method="POST">
+                        {{ apply_form.hidden_tag() }}
+                        {{ apply_form.submit(value="Withdraw Application", class="subbutton2") }}
+                    </form>
+                {% else %}
+                    <form action="{{ url_for('main.apply', position_id=position.id) }}" method="GET">
+                        {{ apply_form.hidden_tag() }}
+                        {{ apply_form.submit(value="Apply", class="subbutton2") }}
+                    </form>
+                {% endif %}
+            {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+{% block script %}
+    <script>
+        function show_details(position_id) {
+            let parent_div = document.getElementById(`position-div-${position_id}`)
+            let basic_parent_div = document.getElementById(`position-basic-${position_id}`)
+            let show_details_button = basic_parent_div.querySelector(".showbtn")
+            let hide_details_button = basic_parent_div.querySelector(".hidebtn")
+            show_details_button.hidden = true
+            hide_details_button.hidden = false
+            parent_div.hidden = false
+        }
+        function hide_details(position_id) {
+            let parent_div = document.getElementById(`position-div-${position_id}`)
+            let basic_parent_div = document.getElementById(`position-basic-${position_id}`)
+            let show_details_button = basic_parent_div.querySelector(".showbtn")
+            let hide_details_button = basic_parent_div.querySelector(".hidebtn")
+            show_details_button.hidden = false
+            hide_details_button.hidden = true
+            parent_div.hidden = true
+        }
+    </script>
+{% endblock %} 

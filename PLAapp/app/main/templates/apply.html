@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="pagetitle">Apply to {{ section.get_section_name() }}</h1>
+    <hr width="99%" style="border-top: 5px solid #ac2b37">
+
+    <form id="applyform-{{ position.id }}" action="{{ url_for('main.apply', position_id=position.id) }}" method="POST">
+        {{ apply_form.hidden_tag() }}
+        
+        <!-- Previous Grade -->
+        <span class="formlabel">When you took this class previously, what grade did you receive?</span><br>
+        {{ apply_form.prev_grade(class = "formselect") }}<br>
+            <!-- Errors (Grade Validation) -->
+            {% for error in apply_form.prev_grade.errors %}
+                <span style="color: #cc0000">[{{ error }}]</span>
+                <br>
+            {% endfor %}
+        <!-- Previous Instructor -->
+        <span class="formlabel">With which professor did you take this class previously?</span><br>
+        {{ apply_form.instructor(class = "forminput") }}<br>
+            <!-- Errors (Grade Validation) -->
+            {% for error in apply_form.instructor.errors %}
+                <span style="color: #cc0000">[{{ error }}]</span>
+                <br>
+            {% endfor %}
+        <!-- Term Taken -->
+        <span class="formlabel">In what term did you take this class previously?</span><br>
+        {{ apply_form.term(class = "formselect", style="width: 5%") }}
+
+        {{ apply_form.submit(class='subbutton2') }}
+    </form>
+    <br>
+{% endblock %}
+
+<!-- From Casey: IT DOESN'T WORK. WHY DOESN'T IT WORK.
+{% block script %}
+    <script>
+        function toggle_term_served_question(position_id) {
+            let parent_form_elmt = document.getElementById(`applyform-${position_id}`)
+            let toggle_question = parent_form_elmt.querySelector(".hiddenquestion")
+            if (toggle_question.hidden) {
+                toggle_question.hidden = false
+            } else {
+                toggle_question.hidden = true
+            }
+        }
+    </script>
+{% endblock %} -->

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="pagetitle">{{instructor.username}}'s Profile</h1>
+
+    <!-- For some reason,
+     the spacing of the Edit Profile and New Position buttons
+     goes all out of whack when they leave the div
+     or the div itself just gets deleted,
+     and their positioning isn't predictable or workable in the slightest. -->
+    <div>
+        <h2> Instructor username: {{instructor.username}} </h2>
+        <p> <b>Name:</b> {% if instructor.firstname %} {{instructor.firstname}} {% endif %}
+        {% if instructor.lastname %} {{instructor.lastname}} {% endif %}</p>
+        <p> <b>Email:</b> {% if instructor.email %} {{instructor.email}} {% endif %}</p>
+        <hr>
+        {% if instructor.get_sections() %}
+            <b> Course Sections: </b><br>
+            {% for section in instructor.get_sections() %}
+                {% include "_course_section.html" %}
+                <br>
+            {% endfor %}
+            <hr>
+        {% else %}
+            <p> Instructor does not teach any sections! </p>
+        {% endif %}
+        {% if instructor.id == current_user.id %}
+            <a href="{{url_for('main.edit_instructor_profile')}}" class="subbutton">Edit Profile</a>
+            <a href="{{url_for('main.add_pla_position')}}" class="subbutton">New Position</a>
+        {% endif %}
+    </div>
+    
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1 class="pagetitle"> Edit Profile </h1>
+
+    <form action = "{{url_for('main.edit_student_profile')}}" method = "POST">
+        {{ form.hidden_tag() }}
+
+        <!-- First Name -->
+        {{ form.firstname.label(class = "formlabel") }}<br>
+        {{ form.firstname(class = "forminput") }}<br>
+            <!-- DataRequired validator already appears by default. -->
+        <!-- Last Name -->
+        {{ form.lastname.label(class = "formlabel") }}<br>
+        {{ form.lastname(class = "forminput") }}<br>
+            <!-- DataRequired validator already appears by default. -->
+        <!-- Email -->
+        {{ form.email.label(class = "formlabel") }}<br>
+        {{ form.email(class = "forminput") }}<br>
+            <!-- Errors (Email Validation) -->
+            {% for error in form.email.errors %}
+                <span style="color: #cc0000">[{{ error }}]</span>
+                <br>
+            {% endfor %}
+        <!-- GPA -->
+        {{ form.gpa.label(class = "formlabel") }}<br>
+        {{ form.gpa(class = "forminput") }}<br>
+            <!-- Errors -->
+            {% for error in form.gpa.errors %}
+                <span style="color: #cc0000">[{{ error }}]</span>
+                <br>
+            {% endfor %}
+        <!-- Password (Initial) -->
+        {{ form.password.label(class = "formlabel") }}<br>
+        {{ form.password(class = "forminput") }}<br>
+            <!-- Errors -->
+            {% for error in form.password.errors %}
+                <span style="color: #cc0000">[{{ error }}]</span>
+                <br>
+            {% endfor %}
+        <!-- Password (Repeat) -->
+        {{ form.password2.label(class = "formlabel") }}<br>
+        {{ form.password2(class = "forminput") }}<br>
+            <!-- Errors -->
+            {% for error in form.password2.errors %}
+                <span style="color: #cc0000">[{{ error }}]</span>
+                <br>
+            {% endfor %}
+        <br>
+        <!-- Selection from Predefined List -->
+        <table width="100%">
+            <tr>
+                <td width="25%"> <!-- Majors -->
+                    {{ form.majors.label(class = "formlabel") }}
+                    {{ form.majors(width = "50%") }}
+                </td>
+                <td width="25%"> <!-- Programming Languages -->
+                    {{ form.programming.label(class = "formlabel") }}
+                    {{ form.programming(width ="50%") }}
+                </td>
+                <td width="50%"></td>
+            </tr>
+        </table>
+        
+        {{ form.submit(class = "subbutton") }}
+    </form>
+
+{% endblock %}

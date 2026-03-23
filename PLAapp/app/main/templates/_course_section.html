@@ -1,0 +1,13 @@
+<table class="coursesection" width="100%">
+    <tr>
+        <td class="shorttitle" style="text-align: right">{{ section.course.major.name }} {{section.course.coursenum}} -</td>
+        <td class="expandtitle">{{ section.section }} {{ section.course.title }}</td>
+        <td class="term">{{section.term}}</td>
+        <td class="removesection">
+            <form action="{{ url_for('main.remove_course_section', section_id=section.id) }}" method="POST">
+                {{ remove_section_form.hidden_tag() }}
+                {{ remove_section_form.submit(value="Remove", class="deletebutton") }}
+            </form>
+        </td>
+    </tr>
+</table>
